@@ -6,13 +6,16 @@
 //! LEASE_SPEC.md of the reference implementation (lease-lib in TypeScript);
 //! `vectors/` is a copy of its test vectors at the commit in `SPEC_SOURCE`.
 //!
-//! Only `std`, no allocator: a decoded lease borrows the bytes it was read from.
+//! Zig 0.14.1 (the zig-0.14 branch): std has no ML-DSA and no X-Wing, and
+//! its ML-KEM breaks FIPS 203 twice, so `mldsa65.zig`, `xwing.zig` and
+//! `ml_kem.zig` are ours. No allocator: a decoded lease borrows the bytes it
+//! was read from.
 
 const std = @import("std");
 const crypto = std.crypto;
 const Ed25519 = crypto.sign.Ed25519;
-const MLDSA65 = crypto.sign.mldsa.MLDSA65;
-const XWing = crypto.kem.hybrid.MlKem768X25519;
+const mldsa65 = @import("mldsa65.zig");
+const xwing = @import("xwing.zig");
 const Sha256 = crypto.hash.sha2.Sha256;
 const HmacSha256 = crypto.auth.hmac.sha2.HmacSha256;
 const HkdfSha256 = crypto.kdf.hkdf.HkdfSha256;
@@ -54,10 +57,10 @@ pub const size = struct {
 };
 
 comptime {
-    std.debug.assert(XWing.PublicKey.encoded_length == size.device_pub);
-    std.debug.assert(XWing.EncapsulatedSecret.ciphertext_length == size.kem_ct);
-    std.debug.assert(MLDSA65.Signature.encoded_length == size.mldsa_sig);
-    std.debug.assert(MLDSA65.PublicKey.encoded_length == size.mldsa_pub);
+    std.debug.assert(xwing.public_key_length == size.device_pub);
+    std.debug.assert(xwing.ciphertext_length == size.kem_ct);
+    std.debug.assert(mldsa65.signature_length == size.mldsa_sig);
+    std.debug.assert(mldsa65.public_key_length == size.mldsa_pub);
 }
 
 // ───────── format (LEASE_SPEC §3) ─────────
@@ -242,14 +245,9 @@ fn verifySigs(k: *const TrustedKey, d: *const Decoded) bool {
     var ev = Ed25519.Signature.fromBytes(d.sig_ed25519.*).verifier(pk) catch return false;
     ev.update(label.sig);
     ev.update(d.body);
-    ev.verifyStrict() catch return false;
-    const mpk = MLDSA65.PublicKey.fromBytes(k.mldsa65) catch return false;
-    const msig = MLDSA65.Signature.fromBytes(d.sig_mldsa65.*) catch return false;
-    var mv = msig.verifier(mpk) catch return false;
-    mv.update(label.sig);
-    mv.update(d.body);
-    mv.verify() catch return false;
-    return true;
+    // 0.14 has no verifyStrict: verify() accepts R − (sB − hA) of small order; see WZRDLOG+limitations
+    ev.verify() catch return false;
+    return mldsa65.verify(&k.mldsa65, &.{ label.sig, d.body }, d.sig_mldsa65);
 }
 
 /// Check the stored lease at start. The step order is normative.
@@ -325,18 +323,17 @@ pub const ReplyError = error{ Short, Magic, Version, Tag };
 /// This device's X-Wing key pair. The seed is 32 random bytes made once on
 /// the device and kept there; it never leaves the machine.
 pub const Device = struct {
-    kp: XWing.KeyPair,
+    seed: [size.device_seed]u8,
     public: [size.device_pub]u8,
     id: [size.id]u8,
 
     pub fn fromSeed(seed: [size.device_seed]u8) !Device {
-        const kp = try XWing.KeyPair.generateDeterministic(seed);
-        const public = kp.public_key.toBytes();
-        return .{ .kp = kp, .public = public, .id = deviceId(&public) };
+        const public = try xwing.publicKey(&seed);
+        return .{ .seed = seed, .public = public, .id = deviceId(&public) };
     }
 
     fn decaps(d: *const Device, enc: *const [size.kem_ct]u8) ?[32]u8 {
-        return d.kp.secret_key.decaps(enc) catch null;
+        return xwing.decaps(&d.seed, enc) catch null;
     }
 
     /// The key of a paid module; null if the tag does not match (another

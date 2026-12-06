@@ -4,8 +4,11 @@ The client side of lease v1: licenses leased to a device. A program runs in full
 server (Ed25519 **and** ML-DSA-65), with a term and a grace period, bound to an X-Wing device key that never leaves the machine.
 Paid modules ship encrypted; their keys travel inside the lease, wrapped for that one device.
 
-Only `std` (Zig 0.17.1: `mldsa.MLDSA65`, `kem.hybrid.MlKem768X25519`, `XChaCha20Poly1305`, HKDF, HMAC), no allocator: a decoded
-lease borrows the bytes it was read from.
+This is the **zig-0.14** branch, for programs built with Zig 0.14.1 (for example, for old Windows: `-Dtarget=x86-windows.xp`).
+The standard library of 0.14.1 has no ML-DSA and no X-Wing, and its ML-KEM-768 departs from FIPS 203 twice (key derivation
+from a seed, implicit rejection), so this branch carries its own: `src/mldsa65.zig` (verification only), `src/xwing.zig`, and
+`src/ml_kem.zig`, the 0.14.1 file with both fixes. Everything else is `std`. The main branch is for Zig 0.17.1, whose standard
+library has all three. No allocator: a decoded lease borrows the bytes it was read from.
 
 The format is LEASE_SPEC.md of the reference implementation in TypeScript, which also holds the server side. `vectors/` is a copy
 of its test vectors, taken at the commit in `SPEC_SOURCE`; `zig build test` runs every one of them, ML-DSA-65 differential cases included.

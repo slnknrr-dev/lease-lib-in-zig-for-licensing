@@ -5,7 +5,7 @@ const std = @import("std");
 const lease = @import("src/lease.zig");
 const testing = std.testing;
 const Value = std.json.Value;
-const MLDSA65 = std.crypto.sign.mldsa.MLDSA65;
+const mldsa65 = @import("src/mldsa65.zig");
 
 const files = .{
     .keys = @embedFile("vectors/keys.json"),
@@ -101,7 +101,7 @@ test "check vectors" {
         const r = if (get(cv, "install").bool) lease.install(input) else lease.check(input);
         const e = get(cv, "expect");
         const name = str(cv, "name");
-        errdefer std.debug.print("case {s}: {t} {?t}\n", .{ name, r.status, r.reason });
+        errdefer std.debug.print("case {s}: {s}\n", .{ name, @tagName(r.status) });
         try testing.expectEqualStrings(str(e, "status"), @tagName(r.status));
         switch (get(e, "reason")) {
             .null => try testing.expect(r.reason == null),
@@ -216,16 +216,13 @@ test "key vectors" {
 test "ml-dsa-65 differential" {
     const m = try load(files.mldsa65);
     defer m.deinit();
-    const signer = try MLDSA65.PublicKey.fromBytes(arr(1952, str(m.value, "pub")));
-    const other = try MLDSA65.PublicKey.fromBytes(arr(1952, str(m.value, "other_pub")));
+    const signer = arr(1952, str(m.value, "pub"));
+    const other = arr(1952, str(m.value, "other_pub"));
     for (get(m.value, "cases").array.items) |c| {
         const msg = try hex(str(c, "msg"));
         defer testing.allocator.free(msg);
-        const pk = if (std.mem.eql(u8, str(c, "pk"), "signer")) signer else other;
-        const valid = if (MLDSA65.Signature.fromBytes(arr(3309, str(c, "sig")))) |sig|
-            (if (sig.verify(msg, pk)) |_| true else |_| false)
-        else |_|
-            false;
+        const pk = if (std.mem.eql(u8, str(c, "pk"), "signer")) &signer else &other;
+        const valid = mldsa65.verify(pk, &.{msg}, &arr(3309, str(c, "sig")));
         errdefer std.debug.print("case {s}\n", .{str(c, "name")});
         try testing.expectEqual(get(c, "valid").bool, valid);
     }
