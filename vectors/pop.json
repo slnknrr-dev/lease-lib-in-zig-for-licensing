@@ -1,0 +1,110 @@
+{
+  "server_key": "3a521d14aa70d186f93a28ea45b7eef2cdf674857261a86ff84f7f74dc5969b0",
+  "nonce": "2aa07c594f8ba36b850fcd38f68031c4",
+  "now": 1796601600,
+  "license_id": "554f16b80e610029321ea2fc4c7b0e2b",
+  "deadline": 1796601720,
+  "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+  "enc": "79357380fd25bdfae409c649068dd08a32f6e73d1e0405bff6a807053adb6a4d14fc138278156c2a5d721109a0627ba18d968eac8263d9a8e53be8a30bf495bb74d27e4e57a5724118ce90dc541e7b2d7c5e978a0b20cfd23b77d02a0dc0fb97ea77346576e1a03c9869684eb00cc314faf924be3519b85e05b8245205b78b8ae48c07effb06ab99223765817d544239bd136d5161112a91f95259d3254bd4f40139fc102d16b8f0dfcb5539392925c213b71c84ca29fdff49e53a766b2e25f8044f5f0e6c36c28e9fa963209075ea8ec4c52d4c3af5407cffc5c6805638f73cc94193742c3b98e60216eb2c8e62eb434fe3935e457d340f34642dae2363cf8b11ce271fa350fa0f27e83ef9eb7a0906caba6deecb8e7477ee4b0ac6a32dff1139895077392ea5074ecccaf1f727540d3a691fe2d9fb14af29f9d7ed95d64103f9e0a677a55c36d19cf050a9201373be7c356f5811c814cf19393932e350442b5cf1ad9f1969a3c8119a8723c95a5e02e31c1254c935df557eb1cf65616bdf3e045cfc60369e8a4a4a615786e65b774e06af2cc82fdbc7a207307037dfbacc9a504ab68226a1a7129fc8119488e326906a3690cca00c7e763d4d83de5190439000963eeb9470305c7b30735dd7fa5ece0fa02ff5296e1da078a07f92a0226b487250308d699b80fab9de2b692941e788befc285e6989d4829030ba461658c63031f504ae2b8cb5114c5ac708d5c86071004413ebca36b8d3db7bf0aef4037f3b3daa7f3cee4291753e40754e9b73989c4a8765e5c9ae3644c6a098dea852245caaa803a336eeac677aa40681ee0dade2f7ecda563f5b8cf732e23597177c5956e6f8ce3cf518589bc191b997d80b85818a0d49f337cc21a9f79a31938613c82f92050871e5afcf50c56399dc5332f37686909c505ee4f4b75d1ed636f4a2cb650e5f9afe2632501afc3805bbe7a39bbe321c84862386065d95fbe4c7a49ed0023e27a36dce8fef8df9ff1a320a91004dc97f001b5ae77741a84ab8f6b6bdefa705d3f3029113da08409ac62d85230acac5e2ae598c723ae22c114488bb57cfa40948872a673f4dffec3146ac152716376f90e8df0f9fe065dc6a8fd19e621a4e35a2f9cdffabcac29b972414d013e446bbf3f537f4851d5bf81bcb43bc603bc2128b562a76ed72780fdb892b794facd27643cfd42bd275c2e58c33bdc1029290f88cfe09c368e57adc37a35989f1bc08a428ee95b30c42d48b6a1ff8cbeffd33f0f76a46c11c7649fc1583ad6da62c337d1f8fe3c7c9371b73e3636ccad1e753497e79672ac6b2aafeeac3e16f7e460443ae165c5740c59c988398ee425835db415312976da028f442a682fbb9d29e163e887b805bd66bac33d454676aa53eb66441cac3980fcfc40efb838d989357b8c9cdad6c164ee92d1f96155530a9c34d5e09f9b4388a7f86f5ee2785d5c66c9294749b3339173b39d9f634f2b542b0f0c884ec0c3e294c2430646838575e84e41fec6b49eead5f7f1e8579d4e6bbca05f2f2b219d61e70b5d1535936af31acc45e11c5553d9ba842ba2f6c7b98b79b5c",
+  "shared_secret": "e782694c6cf18c8647527efb81aa30716a805148f1ff26df0be329aba5dbb00e",
+  "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+  "proof_other_device": "72be1b8fc8089e5372558b36ad83cc32227e9c7c452a4c04e02d0a2582fe3c06",
+  "verdicts": [
+    {
+      "name": "ok",
+      "device": "main",
+      "now": 1796601601,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "ok"
+    },
+    {
+      "name": "ok/last-second",
+      "device": "main",
+      "now": 1796601719,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "ok"
+    },
+    {
+      "name": "expired/at-deadline",
+      "device": "main",
+      "now": 1796601720,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "expired"
+    },
+    {
+      "name": "expired/deadline-too-far",
+      "device": "main",
+      "now": 1796601599,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "expired"
+    },
+    {
+      "name": "proof/other-device-secret",
+      "device": "main",
+      "now": 1796601601,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "72be1b8fc8089e5372558b36ad83cc32227e9c7c452a4c04e02d0a2582fe3c06",
+      "expect": "proof"
+    },
+    {
+      "name": "proof/flipped",
+      "device": "main",
+      "now": 1796601601,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "dfcd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "proof"
+    },
+    {
+      "name": "token/other-device",
+      "device": "other",
+      "now": 1796601601,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "token"
+    },
+    {
+      "name": "token/nonce-flipped",
+      "device": "main",
+      "now": 1796601601,
+      "token": "2ba07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "token"
+    },
+    {
+      "name": "token/deadline-moved",
+      "device": "main",
+      "now": 1796601601,
+      "token": "2aa07c594f8ba36b850fcd38f68031c479f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "token"
+    },
+    {
+      "name": "token/tag-flipped",
+      "device": "main",
+      "now": 1796601601,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02d",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "token"
+    },
+    {
+      "name": "token/short",
+      "device": "main",
+      "now": 1796601601,
+      "token": "a07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "decd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "token"
+    },
+    {
+      "name": "token/proof-short",
+      "device": "main",
+      "now": 1796601601,
+      "token": "2aa07c594f8ba36b850fcd38f68031c478f7156b0000000089adac327573e4e0c9a3b7d354d3dc4f37cbe976b7892671c186fbbd3a0fe02c",
+      "proof": "cd63b0c65cd3da3ba97b595407ce50b913a95a4e973ebdb1c66a7a984feaae",
+      "expect": "token"
+    }
+  ]
+}

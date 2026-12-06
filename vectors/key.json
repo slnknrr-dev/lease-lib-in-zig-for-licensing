@@ -1,0 +1,85 @@
+{
+  "prefix": "DEMO",
+  "random": "26a397ab19e59aa06e1128f356",
+  "key": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVRPG",
+  "data": "4THSFARSWPDA0VGH53SN",
+  "key_hash": "99b2a7efbeebcdcf2e58b18c4423412c3e8d902bac5006c6c5b480e5ccaa3072",
+  "parse": [
+    {
+      "typed": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVRPG",
+      "expect": {
+        "ok": true,
+        "key": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVRPG",
+        "data": "4THSFARSWPDA0VGH53SN"
+      }
+    },
+    {
+      "typed": "demo-4thsf-arswp-da0vg-h53sn-bvrpg",
+      "expect": {
+        "ok": true,
+        "key": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVRPG",
+        "data": "4THSFARSWPDA0VGH53SN"
+      }
+    },
+    {
+      "typed": "DEMO4THSFARSWPDA0VGH53SNBVRPG",
+      "expect": {
+        "ok": true,
+        "key": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVRPG",
+        "data": "4THSFARSWPDA0VGH53SN"
+      }
+    },
+    {
+      "typed": "4THSF ARSWP DA0VG H53SN BVRPG",
+      "expect": {
+        "ok": true,
+        "key": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVRPG",
+        "data": "4THSFARSWPDA0VGH53SN"
+      }
+    },
+    {
+      "typed": "DEMO-4THSF-ARSWP-DAOVG-H53SN-BVRPG",
+      "expect": {
+        "ok": true,
+        "key": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVRPG",
+        "data": "4THSFARSWPDA0VGH53SN"
+      }
+    },
+    {
+      "typed": "DEMO-ooooo-ooooo-ooooo-ooooo-VK8BR",
+      "expect": {
+        "ok": true,
+        "key": "DEMO-00000-00000-00000-00000-VK8BR",
+        "data": "00000000000000000000"
+      }
+    },
+    {
+      "typed": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVRP0",
+      "expect": {
+        "ok": false,
+        "error": "check"
+      }
+    },
+    {
+      "typed": "DEMO-4THSF-ARSWP-DA0VG-H53SN-BVR",
+      "expect": {
+        "ok": false,
+        "error": "length"
+      }
+    },
+    {
+      "typed": "DEMO-4UHSF-ARSWP-DA0VG-H53SN-BVRPG",
+      "expect": {
+        "ok": false,
+        "error": "symbol"
+      }
+    },
+    {
+      "typed": "XYZ1-4THSF-ARSWP-DA0VG-H53SN-BVRPG",
+      "expect": {
+        "ok": false,
+        "error": "length"
+      }
+    }
+  ]
+}

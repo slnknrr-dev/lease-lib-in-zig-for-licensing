@@ -1,0 +1,17 @@
+{
+  "id": 16,
+  "devicePub": 1216,
+  "deviceSeed": 32,
+  "kemCt": 1120,
+  "moduleKey": 32,
+  "wrapped": 48,
+  "edSig": 64,
+  "mldsaSig": 3309,
+  "edPub": 32,
+  "mldsaPub": 1952,
+  "nonce": 16,
+  "token": 56,
+  "proof": 32,
+  "lease_body": 3662,
+  "lease_wire": 7037
+}
