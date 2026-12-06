@@ -1,0 +1,8 @@
+.{
+    .name = .lease_lib,
+    .version = "0.1.0",
+    .fingerprint = 0xf0d0f5e885ac87b8,
+    .minimum_zig_version = "0.17.1",
+    .dependencies = .{},
+    .paths = .{ "build.zig", "build.zig.zon", "src", "vectors", "vectors_test.zig", "SPEC_SOURCE", "README.md", "LICENSE" },
+}
