@@ -10,10 +10,14 @@ from a seed, implicit rejection), so this branch carries its own: `src/mldsa65.z
 `src/ml_kem.zig`, the 0.14.1 file with both fixes. Everything else is `std`. The main branch is for Zig 0.17.1, whose standard
 library has all three. No allocator: a decoded lease borrows the bytes it was read from.
 
-The format is LEASE_SPEC.md of the reference implementation in TypeScript, which also holds the server side. `vectors/` is a copy
+The format is [LEASE_SPEC.md](https://github.com/slnknrr-dev/lease-lib-in-javascript-for-licensing/blob/main/LEASE_SPEC.md) of the [reference implementation in TypeScript](https://github.com/slnknrr-dev/lease-lib-in-javascript-for-licensing), which also holds the server side. `vectors/` is a copy
 of its test vectors, taken at the commit in `SPEC_SOURCE`; `zig build test` runs every one of them, ML-DSA-65 differential cases included.
 
 ## Use
+
+```sh
+zig fetch --save git+https://github.com/slnknrr-dev/lease-lib-in-zig-for-licensing#zig-0.14
+```
 
 ```zig
 const lease = @import("lease"); // b.dependency("lease_lib", .{}).module("lease")
